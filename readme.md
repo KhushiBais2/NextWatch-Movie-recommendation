@@ -31,22 +31,10 @@ Development Tools	:VS Code, Python
 #Installation /step to run the project
 The following steps describe how to install and run the NextWatch Movie Recommendation System on a development machine   
 Step 1 – Clone the Repository 
- Git clone https://github.com//nextwatch-movie-recommendation.git 
+ Git clon (https://github.com/KhushiBais2/NextWatch-Movie-recommendation)
  cd nextwatch-movie-recommendation
-Step 2 – Create Virtual Environment  
-python -m venv venv
- venv\Scripts\activate (Windows)  
-# OR 
-source venv/bin/activate (Mac/Linux) 
-Step 3 – Install Dependencies 
-pip install flask scikit-learn numpy pandas requests   
-
-Step 4 – Configure Environment 
-Create a .env file 
-and
-add:  FLASK_APP=app.py  
-FLASK_ENV=development  
-Step 5: – Open in Browser 
+ 
+Step 2: – Open in Browser 
  Open your browser 
 and 
 go to:  http://localhost:5000  
