@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextWatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <h1 style="font-family: 'Outfit', sans-serif;">Next<span>Watch</span></h1>
+        </div>
+        <nav>
+            <a href="#" class="active">Movies</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Anime</a>
+        </nav>
+        <div class="actions">
+            <input type="text" id="movieSearch" class="search-input" placeholder="Search movies, cast, genres..." autocomplete="off">
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Loading...</h2>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <h2>Filters</h2>
+
+                <div class="filter-group">
+                    <div class="filter-header">Genres <span class="arrow">^</span></div>
+                    <div class="genre-pills" id="genrePillsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                    <p class="filter-hint">Tap once to <span class="hint-blue">include</span>, tap again to <span class="hint-red">exclude</span></p>
+                </div>
+
+                <div class="filter-group border-top">
+                    <div class="filter-header">Year <span class="arrow">^</span></div>
+                    <div class="year-inputs">
+                        <select id="minYear">
+                            <option value="">From</option>
+                        </select>
+                        <span style="color:#777;">-</span>
+                        <select id="maxYear">
+                            <option value="">To</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-group border-top">
+                    <div class="filter-header">Movie Length <span class="arrow">^</span></div>
+                    <select id="lengthSelect" style="width:100%; background:var(--bg-dark); color:white; border:1px solid var(--glass-border); padding:0.5rem; border-radius:6px; outline:none;">
+                        <option value="">Any Length</option>
+                        <option value="short">Short (&lt; 90 min)</option>
+                        <option value="average">Average (90 - 120 min)</option>
+                        <option value="epic">Epic Drama (&gt; 120 min)</option>
+                    </select>
+                </div>
+            </aside>
+
+            <section class="rows-container">
+                
+                <!-- Filter Results / Recommendations Area -->
+                <div id="resultsSection" class="row hidden">
+                    <h3 class="row-header reco-header" id="dynamicHeading">Search Results</h3>
+                    <div class="loader hidden" id="loadingSpinner">Loading Matches...</div>
+                    <div class="carousel" id="recoRow">
+                        <!-- Recommendation cards injected here -->
+                    </div>
+                </div>
+
+                <!-- Pre-populated Categories -->
+                <div id="defaultRows">
+                    <div class="row">
+                        <h3 class="row-header">Trending Now (1967 - 2026)</h3>
+                        <div class="carousel" id="trendingRow">
+                            <!-- Cards injected here -->
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3 class="row-header">Action Classics</h3>
+                        <div class="carousel" id="actionRow">
+                            <!-- Cards injected here -->
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3 class="row-header">Romance & Drama</h3>
+                        <div class="carousel" id="romanceRow">
+                            <!-- Cards injected here -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
